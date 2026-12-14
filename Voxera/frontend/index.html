@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis 3.0 — LangGraph HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="hud-bg"></div>
+  <div class="app-shell">
+    <!-- Left Sidebar: Conversations & Reminders -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1 id="brandName">JARVIS 3.0</h1>
+          <span class="brand-sub">LangChain × LangGraph</span>
+        </div>
+      </div>
+
+      <button id="newThreadBtn" class="btn-primary">+ New Conversation</button>
+
+      <div class="sidebar-section">
+        <div class="section-title">Memory Threads (SQLite)</div>
+        <div id="threadsList" class="threads-list"></div>
+      </div>
+
+      <div class="sidebar-section reminders-section">
+        <div class="section-title">Saved Reminders</div>
+        <div id="remindersList" class="reminders-list">
+          <div class="empty-hint">No reminders yet.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Arena -->
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="status-group">
+          <span id="connectionPill" class="pill pill-online">● Connecting...</span>
+          <span id="modelPill" class="pill pill-muted">Groq</span>
+        </div>
+        <div class="controls-group">
+          <label class="toggle-chip" title="Speak Jarvis replies using edge-tts">
+            <input type="checkbox" id="ttsToggle" />
+            <span>Voice Reply</span>
+          </label>
+          <button id="stopAudioBtn" class="btn-ghost hidden" title="Stop speaking">Stop Audio</button>
+        </div>
+      </header>
+
+      <section id="chatFeed" class="chat-feed">
+        <div id="welcomeCard" class="welcome-card">
+          <div class="welcome-badge">STAGE 4 • LIVE LANGGRAPH AGENT</div>
+          <h2>Good to see you, <span id="welcomeUser">User</span>.</h2>
+          <p>
+            Ask a question, search the web in real time, open Windows apps, play YouTube,
+            save notes, set reminders, or generate images — and watch the
+            <strong>LangGraph Brain</strong> route every step live on the right.
+          </p>
+          <div class="quick-prompts">
+            <button class="chip" data-prompt="Search the web for the top AI news today.">Live AI News</button>
+            <button class="chip" data-prompt="Set a reminder for tonight at 8:00 PM to practice LangGraph.">Set Reminder</button>
+            <button class="chip" data-prompt="Write a short Python script that reverses a linked list and save it as linked_list.">Write &amp; Save Code</button>
+            <button class="chip" data-prompt="Generate an image of a futuristic glowing blue AI core in space.">Generate Image</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <button id="micBtn" class="icon-btn" title="Voice Input (Browser Speech API)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </button>
+          <textarea id="promptInput" rows="1" placeholder="Message Jarvis or click the mic..."></textarea>
+          <button id="sendBtn" class="btn-send" title="Send message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Inspector: Reactive Orb & Live LangGraph Pipeline -->
+    <aside class="inspector">
+      <div class="orb-card">
+        <div id="jarvisOrb" class="orb state-idle">
+          <div class="orb-ring ring-outer"></div>
+          <div class="orb-ring ring-mid"></div>
+          <div class="orb-core"></div>
+        </div>
+        <div id="orbStatusLabel" class="orb-status">AVAILABLE</div>
+      </div>
+
+      <div class="graph-card">
+        <div class="section-title">Live LangGraph Execution</div>
+        <div class="graph-flow">
+          <div class="graph-node" id="node-start">START</div>
+          <div class="graph-arrow">↓</div>
+          <div class="graph-node" id="node-assistant">
+            <span>assistant</span>
+            <small>ChatGroq + Tool Binding</small>
+          </div>
+          <div class="graph-branch">
+            <div class="branch-arm">
+              <div class="graph-arrow">↙ tool_calls</div>
+              <div class="graph-node" id="node-tools">
+                <span>tools</span>
+                <small>ToolNode Executor</small>
+              </div>
+              <div class="graph-arrow">↺ loop back</div>
+            </div>
+            <div class="branch-arm">
+              <div class="graph-arrow">↘ done</div>
+              <div class="graph-node" id="node-end">END</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-card">
+        <div class="section-title">Registered @tools</div>
+        <div id="toolsBadges" class="tools-badges"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
